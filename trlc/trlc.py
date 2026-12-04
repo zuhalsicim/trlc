@@ -139,13 +139,14 @@ class Source_Manager:
 
         if self.common_root is None:
             return location.to_string(False)
-        elif location.line_no is None:
-            return os.path.relpath(location.file_name, self.common_root)
-        else:
-            return "%s:%u" % (
-                os.path.relpath(location.file_name, self.common_root),
-                location.line_no,
-            )
+
+        rel_path = os.path.relpath(location.file_name, self.common_root)
+        rel_path = rel_path.replace("\\", "/")
+
+        if location.line_no is None:
+            return rel_path
+
+        return "%s:%u" % (rel_path, location.line_no)
 
     def update_common_root(self, file_name):
         assert isinstance(file_name, str)
